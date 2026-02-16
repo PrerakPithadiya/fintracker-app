@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - Expense Manager</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+      width: 100%;
+      max-width: 500px;
+      animation: slideIn 0.5s ease-in-out;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .header p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .form-container {
+      padding: 40px;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #333;
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #e1e8ed;
+      border-radius: 5px;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      font-family: inherit;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    input:invalid:not(:placeholder-shown) {
+      border-color: #e74c3c;
+    }
+
+    .error-message {
+      color: #e74c3c;
+      font-size: 12px;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .form-group.error input {
+      border-color: #e74c3c;
+    }
+
+    .form-group.error .error-message {
+      display: block;
+    }
+
+    .password-requirements {
+      font-size: 12px;
+      color: #666;
+      margin-top: 8px;
+      background: #f5f5f5;
+      padding: 10px;
+      border-radius: 4px;
+      display: none;
+    }
+
+    .requirement {
+      display: flex;
+      align-items: center;
+      margin: 4px 0;
+    }
+
+    .requirement.met {
+      color: #27ae60;
+    }
+
+    .requirement:not(.met) {
+      color: #e74c3c;
+    }
+
+    .requirement-check {
+      margin-right: 8px;
+      font-size: 14px;
+    }
+
+    .terms-container {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 20px;
+      font-size: 13px;
+    }
+
+    .terms-container input {
+      width: auto;
+      margin-right: 10px;
+      margin-top: 3px;
+    }
+
+    .terms-text {
+      color: #666;
+      line-height: 1.5;
+    }
+
+    .terms-text a {
+      color: #667eea;
+      text-decoration: none;
+    }
+
+    .terms-text a:hover {
+      text-decoration: underline;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-bottom: 15px;
+    }
+
+    button:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 14px;
+      color: #666;
+    }
+
+    .login-link a {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    .login-link a:hover {
+      color: #764ba2;
+    }
+
+    .message {
+      padding: 12px;
+      border-radius: 5px;
+      margin-bottom: 20px;
+      display: none;
+      font-size: 13px;
+      animation: slideDown 0.3s ease;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .message.success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+      display: block;
+    }
+
+    .message.error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+      display: block;
+    }
+
+    .message.info {
+      background: #d1ecf1;
+      color: #0c5460;
+      border: 1px solid #bee5eb;
+      display: block;
+    }
+
+    .loading {
+      display: none;
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    .spinner {
+      border: 3px solid #f3f3f3;
+      border-top: 3px solid #667eea;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .password-toggle {
+      position: relative;
+    }
+
+    .password-toggle button {
+      position: absolute;
+      right: 0;
+      top: 0;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 12px;
+      color: #667eea;
+      font-size: 16px;
+      width: auto;
+      margin: 0;
+    }
+
+    .password-toggle input {
+      padding-right: 40px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .row .form-group {
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 480px) {
+      .form-container {
+        padding: 25px;
+      }
+
+      .header h1 {
+        font-size: 24px;
+      }
+
+      .header {
+        padding: 30px 20px;
+      }
+
+      .row {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #667eea;
+      border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #764ba2;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>💳 Expense Manager</h1>
+      <p>Create your account to get started</p>
+    </div>
+
+    <div class="form-container">
+      <div class="message" id="message"></div>
+
+      <form id="signupForm">
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input
+            type="text"
+            id="fullName"
+            name="fullName"
+            placeholder="John Doe"
+            required
+          >
+          <div class="error-message"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="you@example.com"
+            required
+          >
+          <div class="error-message"></div>
+        </div>
+
+        <div class="row">
+          <div class="form-group">
+            <label for="phone">Phone (Optional)</label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              placeholder="+1 (555) 000-0000"
+            >
+            <div class="error-message"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="currency">Currency</label>
+            <select id="currency" name="currency" style="width: 100%; padding: 12px; border: 2px solid #e1e8ed; border-radius: 5px; font-size: 14px;">
+              <option value="USD">USD ($)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="GBP">GBP (£)</option>
+              <option value="INR">INR (₹)</option>
+              <option value="AUD">AUD ($)</option>
+              <option value="CAD">CAD ($)</option>
+              <option value="JPY">JPY (¥)</option>
+              <option value="MXN">MXN ($)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="password-toggle">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Create a strong password"
+              required
+            >
+            <button type="button" id="togglePassword">👁️</button>
+          </div>
+          <div class="error-message"></div>
+          <div class="password-requirements" id="passwordReqs">
+            <div class="requirement" id="req-length">
+              <span class="requirement-check">✗</span> At least 8 characters
+            </div>
+            <div class="requirement" id="req-upper">
+              <span class="requirement-check">✗</span> At least one uppercase letter
+            </div>
+            <div class="requirement" id="req-lower">
+              <span class="requirement-check">✗</span> At least one lowercase letter
+            </div>
+            <div class="requirement" id="req-number">
+              <span class="requirement-check">✗</span> At least one number
+            </div>
+          </div>
+        </div>
+
+        <div class="terms-container">
+          <input type="checkbox" id="terms" name="terms" required>
+          <div class="terms-text">
+            I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+          </div>
+        </div>
+
+        <div class="loading">
+          <div class="spinner"></div>
+          <p>Creating account...</p>
+        </div>
+
+        <button type="submit" id="submitBtn">Create Account</button>
+      </form>
+
+      <div class="login-link">
+        Already have an account? <a href="login.html">Login here</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Configuration
+    const API_URL = 'http://localhost:3000';
+
+    // DOM Elements
+    const signupForm = document.getElementById('signupForm');
+    const fullNameInput = document.getElementById('fullName');
+    const emailInput = document.getElementById('email');
+    const phoneInput = document.getElementById('phone');
+    const passwordInput = document.getElementById('password');
+    const termsCheckbox = document.getElementById('terms');
+    const messageDiv = document.getElementById('message');
+    const submitBtn = document.getElementById('submitBtn');
+    const togglePasswordBtn = document.getElementById('togglePassword');
+    const loadingDiv = document.querySelector('.loading');
+    const passwordReqs = document.getElementById('passwordReqs');
+
+    // Show/Hide Password
+    togglePasswordBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const type = passwordInput.type === 'password' ? 'text' : 'password';
+      passwordInput.type = type;
+      togglePasswordBtn.textContent = type === 'password' ? '👁️' : '🙈';
+    });
+
+    // Password Requirements Checking
+    passwordInput.addEventListener('input', () => {
+      const password = passwordInput.value;
+
+      passwordReqs.style.display = password ? 'block' : 'none';
+
+      updateRequirement('req-length', password.length >= 8);
+      updateRequirement('req-upper', /[A-Z]/.test(password));
+      updateRequirement('req-lower', /[a-z]/.test(password));
+      updateRequirement('req-number', /[0-9]/.test(password));
+
+      hideMessage();
+      clearErrorForInput(passwordInput);
+    });
+
+    // Clear message when typing
+    [fullNameInput, emailInput, phoneInput].forEach(input => {
+      input.addEventListener('input', () => {
+        hideMessage();
+        clearErrorForInput(input);
+      });
+    });
+
+    // Form Submission
+    signupForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // Validate inputs
+      if (!validateForm()) return;
+
+      try {
+        // Disable button and show loading
+        submitBtn.disabled = true;
+        loadingDiv.style.display = 'block';
+
+        const response = await fetch(`${API_URL}/api/auth/signup`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            fullName: fullNameInput.value.trim(),
+            email: emailInput.value.trim(),
+            phone: phoneInput.value.trim() || null,
+            password: passwordInput.value
+          })
+        });
+
+        const data = await response.json();
+
+        if (response.ok && data.success) {
+          // Store token and user info
+          localStorage.setItem('authToken', data.token);
+          localStorage.setItem('user', JSON.stringify(data.user));
+
+          // Show success message
+          showMessage(`Account created successfully! Welcome, ${data.user.fullName}!`, 'success');
+
+          // Redirect to dashboard after 2 seconds
+          setTimeout(() => {
+            window.location.href = '/dashboard.html';
+          }, 2000);
+        } else {
+          // Handle validation errors
+          if (data.errors && Array.isArray(data.errors)) {
+            data.errors.forEach(error => {
+              const input = document.getElementById(error.field);
+              if (input) {
+                showErrorForInput(input, error.message);
+              }
+            });
+            showMessage('Please check the errors above', 'error');
+          } else {
+            showMessage(data.message || 'Failed to create account. Please try again.', 'error');
+          }
+        }
+      } catch (error) {
+        console.error('Signup error:', error);
+        showMessage('Network error. Please check your connection and try again.', 'error');
+      } finally {
+        submitBtn.disabled = false;
+        loadingDiv.style.display = 'none';
+      }
+    });
+
+    // Validation Functions
+    function validateForm() {
+      let isValid = true;
+
+      if (!fullNameInput.value.trim()) {
+        showErrorForInput(fullNameInput, 'Full name is required');
+        isValid = false;
+      } else if (fullNameInput.value.trim().length < 2) {
+        showErrorForInput(fullNameInput, 'Full name must be at least 2 characters');
+        isValid = false;
+      }
+
+      if (!emailInput.value.trim()) {
+        showErrorForInput(emailInput, 'Email is required');
+        isValid = false;
+      } else if (!isValidEmail(emailInput.value)) {
+        showErrorForInput(emailInput, 'Please enter a valid email');
+        isValid = false;
+      }
+
+      if (!passwordInput.value) {
+        showErrorForInput(passwordInput, 'Password is required');
+        isValid = false;
+      } else if (!isValidPassword(passwordInput.value)) {
+        showErrorForInput(passwordInput, 'Password does not meet requirements');
+        isValid = false;
+      }
+
+      if (!termsCheckbox.checked) {
+        showMessage('Please agree to the Terms of Service', 'error');
+        isValid = false;
+      }
+
+      return isValid;
+    }
+
+    function isValidEmail(email) {
+      const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return re.test(email);
+    }
+
+    function isValidPassword(password) {
+      return password.length >= 8 &&
+             /[A-Z]/.test(password) &&
+             /[a-z]/.test(password) &&
+             /[0-9]/.test(password);
+    }
+
+    function updateRequirement(id, isMet) {
+      const req = document.getElementById(id);
+      const check = req.querySelector('.requirement-check');
+
+      if (isMet) {
+        req.classList.add('met');
+        check.textContent = '✓';
+      } else {
+        req.classList.remove('met');
+        check.textContent = '✗';
+      }
+    }
+
+    function showErrorForInput(input, message) {
+      const group = input.closest('.form-group');
+      if (group) {
+        group.classList.add('error');
+        group.querySelector('.error-message').textContent = message;
+      }
+    }
+
+    function clearErrorForInput(input) {
+      const group = input.closest('.form-group');
+      if (group) {
+        group.classList.remove('error');
+        group.querySelector('.error-message').textContent = '';
+      }
+    }
+
+    // Message Functions
+    function showMessage(text, type) {
+      messageDiv.textContent = text;
+      messageDiv.className = `message ${type}`;
+    }
+
+    function hideMessage() {
+      messageDiv.className = 'message';
+      messageDiv.textContent = '';
+    }
+  </script>
+</body>
+</html>
+
